@@ -396,7 +396,7 @@
   function timeHint(t) {
     const eff = DbupBin.effectiveTime(t);
     if (t === 0) return 'fija';
-    return Math.abs(eff - t) > 1e-6 ? `en el cartel: ${eff} s` : '';
+    return Math.abs(eff - t) > 1e-6 ? `→ ${eff} s` : '';
   }
 
   function renderItems() {
@@ -404,7 +404,7 @@
     body.replaceChildren();
     const allowed = DbupModel.rotationConfig(project.height).allowed;
     seq.items.forEach((it, i) => {
-      const hint = h('span', { class: 'time-hint' }, timeHint(it.time));
+      const hint = h('span', { class: 'time-hint', title: 'Tiempo que realmente usa el cartel (ver ? en Tiempo)' }, timeHint(it.time));
       const update = (fn, rerender = false) => e => {
         fn(e.target); changed(); renderSidebar();
         if (rerender) renderItems();
@@ -415,7 +415,7 @@
         h('td', { class: 'num' }, i + 1),
         h('td', {}, h('select', { onchange: update(el => { it.screen = el.value; }) },
           project.screens.map(s => h('option', { value: s.name, selected: s.name === it.screen }, s.name)))),
-        h('td', {}, h('input', {
+        h('td', { class: 'time' }, h('input', {
           type: 'number', min: 0, max: 1560, step: 0.1, value: it.time,
           oninput: update(el => { const v = parseFloat(el.value); it.time = Number.isFinite(v) ? Math.min(1560, Math.max(0, Math.round(v * 10) / 10)) : 0; hint.textContent = timeHint(it.time); }),
         }), hint),

@@ -196,14 +196,14 @@
           <table class="items">
             <thead>
               <tr>
-                <th>#</th><th>Pantalla</th><th title="Segundos. 0 = queda fija">Tiempo (s)</th>
-                <th>Rotación</th><th title="Columna desde la cual rota (lo de la izquierda queda fijo)">Columna</th>
-                <th title="0 = no rota, 1 = lenta … 7 = rápida">Velocidad</th><th></th>
+                <th>#</th><th>Pantalla <span class="tip" tabindex="0" data-tip="La pantalla que se muestra en este paso.">?</span></th><th>Tiempo (s) <span class="tip" tabindex="0" data-tip="Cuántos segundos se muestra antes de pasar a la siguiente. 0 = queda fija para siempre (la secuencia no avanza). Menos de 1 s se guarda en décimas; de 1 a 99,9 s en segundos enteros (1,5 → 1 s); desde 100 s en decenas.">?</span></th>
+                <th>Rotación <span class="tip" tabindex="0" data-tip="Qué parte se desplaza hacia la izquierda: No rota = quieta; Rota todo = todas las filas; Rota arriba / Rota abajo = solo esa mitad, la otra queda fija.">?</span></th><th>Columna <span class="tip" tabindex="0" data-tip="Columna del cartel donde empieza el desplazamiento. 1 = rota todo el ancho; con 20, las columnas 1 a 19 quedan fijas (útil para un número o logo).">?</span></th>
+                <th class="tip-right">Velocidad <span class="tip" tabindex="0" data-tip="Qué tan rápido se desplaza: 1 = lenta (0,2 s por columna) … 7 = rápida (0,02 s). 0 = no se mueve aunque tenga rotación.">?</span></th><th></th>
               </tr>
             </thead>
             <tbody id="itemsBody"></tbody>
           </table>
-          <p class="muted small">Tiempo: hasta 1 s se guarda en décimas; de 1 a 99 s en segundos enteros; más de 100 s en decenas. 0 = la pantalla queda fija.</p>
+          <p class="muted small">Pasá el mouse por los <span class="tip-inline">?</span> de cada columna para ver qué significa.</p>
         </div>
       </section>
 
