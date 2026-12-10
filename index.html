@@ -167,11 +167,11 @@
 
         <div class="card">
           <div class="form-row">
-            <label>Posición de memoria
+            <label><span class="label-text">Posición de memoria<span class="tip" tabindex="0" data-tip="Número de la celda de memoria del cartel donde se guarda esta secuencia. En el cartel se elige qué secuencia mostrar por este número. Cada secuencia necesita uno distinto.">?</span></span>
               <input type="number" id="seqPosition" min="0" max="2000" step="1">
             </label>
             <label class="check">
-              <input type="checkbox" id="seqAd"> Secuencia de publicidad
+              <input type="checkbox" id="seqAd"> Secuencia de publicidad <span class="tip" tabindex="0" data-tip="Marca esta secuencia como la publicidad del cartel: cada cierto tiempo (ver Tiempo de publicidad en Cartel) el cartel la muestra en lugar de la secuencia actual. Solo puede haber una.">?</span>
             </label>
             <span class="muted" id="seqPosError"></span>
           </div>
@@ -218,12 +218,12 @@
         </div>
         <div class="card">
           <div class="form-grid">
-            <label>Nombre del proyecto <input type="text" id="busName" readonly></label>
-            <label>Tamaño del cartel <input type="text" id="busSize" readonly></label>
-            <label title="Columnas apagadas entre repeticiones de un gráfico que rota">Espaciado entre gráficos (columnas)
+            <label><span class="label-text">Nombre del proyecto<span class="tip" tabindex="0" data-tip="Nombre de la carpeta y del archivo .dbupm del proyecto. Se elige al crearlo.">?</span></span> <input type="text" id="busName" readonly></label>
+            <label><span class="label-text">Tamaño del cartel<span class="tip" tabindex="0" data-tip="Columnas × filas de LEDs. Se elige al crear el proyecto y tiene que coincidir con el cartel (16105 = 105 × 16).">?</span></span> <input type="text" id="busSize" readonly></label>
+            <label><span class="label-text">Espaciado entre gráficos (columnas)<span class="tip" tabindex="0" data-tip="Cuando una pantalla rota, apenas sale su última columna encendida vuelve a empezar desde el principio. Este valor agrega esa cantidad de columnas apagadas entre una vuelta y la siguiente, para que el final y el comienzo no queden pegados. Vale para todas las pantallas que rotan (0 a 31).">?</span></span>
               <input type="number" id="busSpacing" min="0" max="31" step="1">
             </label>
-            <label>Tiempo de publicidad (s)
+            <label><span class="label-text">Tiempo de publicidad (s)<span class="tip" tabindex="0" data-tip="Cada cuánto se pasa a mostrar la secuencia marcada como publicidad. Ojo: el programa original guarda este valor en el proyecto pero no lo escribe en el .bin (solo va la secuencia de publicidad), así que probablemente no tenga efecto al cargar por MicroSD.">?</span></span>
               <input type="number" id="busAdTime" min="0" max="1560" step="0.1">
             </label>
           </div>
@@ -239,7 +239,7 @@
           <div class="card-head"><h2>Archivo para la tarjeta</h2></div>
           <p>Genera el archivo <code>.bin</code> con todas las secuencias. Copialo a una tarjeta formateada en FAT/FAT16 (máx. 1 GB).</p>
           <div class="form-row">
-            <label>Nombre del archivo <input type="text" id="binName"></label>
+            <label><span class="label-text">Nombre del archivo<span class="tip" tabindex="0" data-tip="Nombre del .bin que se descarga. Por defecto es el nombre del proyecto.">?</span></span> <input type="text" id="binName"></label>
             <button type="button" class="primary" id="btnBin2">Generar .bin</button>
           </div>
           <div id="binResult" class="muted"></div>

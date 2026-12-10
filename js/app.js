@@ -393,6 +393,14 @@
     else { sim.stop(); drawPreview(new Uint8Array(project.width * project.height)); $('#previewInfo').textContent = 'Agregá pantallas a la secuencia.'; }
   }
 
+  // Help tooltips (.tip): open to the left when there is no room on the right.
+  const flipTip = e => {
+    const t = e.target.closest && e.target.closest('.tip');
+    if (t) t.classList.toggle('tip-flip', t.getBoundingClientRect().left + 300 > window.innerWidth);
+  };
+  document.addEventListener('mouseover', flipTip);
+  document.addEventListener('focusin', flipTip);
+
   function timeHint(t) {
     const eff = DbupBin.effectiveTime(t);
     if (t === 0) return 'fija';
