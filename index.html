@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartel LED DBUP</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span>Cartel LED DBUP</div>
+    <div class="project-name" id="projectName"></div>
+    <div class="spacer"></div>
+    <nav class="actions">
+      <button id="btnNew" type="button">Nuevo</button>
+      <button id="btnOpenFolder" type="button" title="Abrir una carpeta de proyecto del programa original (contiene el .dbupm y la carpeta Pantallas)">Abrir carpeta…</button>
+      <button id="btnOpenZip" type="button">Abrir .zip…</button>
+      <button id="btnSaveZip" type="button" class="needs-project">Guardar proyecto</button>
+      <button id="btnBin" type="button" class="primary needs-project">Generar .bin</button>
+      <button id="btnSettings" type="button" class="icon" title="Colores de los LEDs" aria-label="Ajustes">⚙</button>
+    </nav>
+    <input type="file" id="inFolder" webkitdirectory hidden>
+    <input type="file" id="inZip" accept=".zip,application/zip" hidden>
+    <input type="file" id="inImage" accept="image/*" hidden>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar needs-project-block">
+      <button class="nav-item bus-item" id="navBus" type="button">
+        <span class="nav-title">Cartel</span>
+        <span class="nav-sub" id="navBusSub"></span>
+      </button>
+
+      <section class="side-section">
+        <div class="side-head">
+          <h2>Secuencias</h2>
+          <button id="btnAddSeq" type="button" class="small" title="Nueva secuencia">+ Nueva</button>
+        </div>
+        <ul id="seqList" class="nav-list"></ul>
+      </section>
+
+      <section class="side-section grow">
+        <div class="side-head">
+          <h2>Pantallas</h2>
+          <button id="btnAddScreen" type="button" class="small" title="Nueva pantalla">+ Nueva</button>
+        </div>
+        <ul id="screenList" class="nav-list screens"></ul>
+      </section>
+    </aside>
+
+    <main id="main">
+      <!-- Welcome -->
+      <section id="viewEmpty" class="view">
+        <div class="welcome">
+          <h1>Editor de carteles LED DBUP</h1>
+          <p>Creá o abrí un proyecto, editá las pantallas y secuencias, y generá el archivo <code>.bin</code> para la tarjeta de memoria.</p>
+          <div class="welcome-actions">
+            <button type="button" class="primary" data-action="new">Nuevo proyecto</button>
+            <button type="button" data-action="open-folder">Abrir carpeta de proyecto…</button>
+            <button type="button" data-action="open-zip">Abrir .zip…</button>
+          </div>
+          <div id="restoreBox" class="restore" hidden>
+            <p>Hay un proyecto guardado automáticamente en este navegador: <strong id="restoreName"></strong> <span id="restoreWhen" class="muted"></span></p>
+            <button type="button" class="primary" id="btnRestore">Continuar con ese proyecto</button>
+          </div>
+          <details class="help">
+            <summary>¿Cómo se carga en el cartel?</summary>
+            <ol>
+              <li>Formatear la tarjeta (máx. 1 GB) en FAT / FAT16.</li>
+              <li>Generar el <code>.bin</code> con el botón <em>Generar .bin</em> y copiarlo a la tarjeta.</li>
+              <li>Con el cartel apagado, poner la tarjeta.</li>
+              <li>Encender el cartel: aparece la pantalla verde; con el botón se elige el archivo a cargar.</li>
+              <li>Corre un contador; cuando aparece el primer cartel ya está. Apagar, sacar la tarjeta y volver a prender.</li>
+            </ol>
+          </details>
+        </div>
+      </section>
+
+      <!-- Screen editor -->
+      <section id="viewScreen" class="view" hidden>
+        <div class="view-head">
+          <div>
+            <div class="eyebrow">Pantalla</div>
+            <h1 id="screenTitle"></h1>
+          </div>
+          <div class="head-actions">
+            <button type="button" id="btnScreenRename">Renombrar</button>
+            <button type="button" id="btnScreenDuplicate">Duplicar</button>
+            <button type="button" id="btnScreenDelete" class="danger">Eliminar</button>
+          </div>
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="Herramientas">
+          <div class="tool-group" id="toolGroup">
+            <button type="button" data-tool="pencil" title="Punto / lápiz">✎ Punto</button>
+            <button type="button" data-tool="line" title="Línea">╱ Línea</button>
+            <button type="button" data-tool="rect" title="Rectángulo relleno">■ Rectángulo</button>
+            <button type="button" data-tool="frame" title="Marco">□ Marco</button>
+            <button type="button" data-tool="erase" title="Borrar área">⌫ Borrar área</button>
+            <button type="button" data-tool="invert" title="Invertir área">◐ Invertir</button>
+            <button type="button" data-tool="select" title="Seleccionar área">⬚ Seleccionar</button>
+            <button type="button" data-tool="text" title="Texto">A Texto</button>
+            <button type="button" data-tool="paste" title="Pegar" id="toolPaste" disabled>⎘ Pegar</button>
+          </div>
+          <div class="tool-group">
+            <button type="button" id="btnUndo" title="Deshacer (Ctrl+Z)">↶</button>
+            <button type="button" id="btnRedo" title="Rehacer (Ctrl+Y)">↷</button>
+            <button type="button" id="btnCopy" title="Copiar selección (Ctrl+C)">Copiar</button>
+            <button type="button" id="btnCut" title="Cortar selección (Ctrl+X)">Cortar</button>
+          </div>
+          <div class="tool-group">
+            <button type="button" id="btnShiftLeft" title="Mover todo 1 columna a la izquierda">⇠</button>
+            <button type="button" id="btnShiftRight" title="Mover todo 1 columna a la derecha">⇢</button>
+            <button type="button" id="btnShiftUp" title="Mover todo 1 fila arriba">⇡</button>
+            <button type="button" id="btnShiftDown" title="Mover todo 1 fila abajo">⇣</button>
+            <button type="button" id="btnImportImage" title="Importar una imagen (se convierte a LEDs)">Importar imagen…</button>
+            <button type="button" id="btnClear" class="danger-text" title="Apagar todos los LEDs">Borrar todo</button>
+          </div>
+          <label class="zoom">Zoom
+            <input type="range" id="zoom" min="3" max="11" value="9">
+          </label>
+        </div>
+
+        <div class="text-options" id="textOptions" hidden>
+          <label>Fuente <select id="fontSelect"></select></label>
+          <label>Espaciado <input type="number" id="textSpacing" min="0" max="10" value="1"></label>
+          <label class="grow">Texto <input type="text" id="textValue" placeholder="Escribí el texto…" autocomplete="off"></label>
+          <span class="muted" id="textSize"></span>
+        </div>
+
+        <div class="editor-wrap">
+          <div class="editor-scroll" id="editorScroll">
+            <div class="editor-sizer" id="editorSizer">
+              <div class="editor-stage" id="editorStage">
+                <canvas id="ruler" class="ruler"></canvas>
+                <div class="editor-stack">
+                  <canvas id="ledCanvas"></canvas>
+                  <canvas id="overlayCanvas" class="overlay"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="statusbar">
+          <span id="statusPos" class="mono">—</span>
+          <span id="statusHelp"></span>
+          <span class="spacer"></span>
+          <span class="muted">La línea naranja marca el ancho del cartel; lo que está a la derecha solo se ve al rotar.</span>
+        </div>
+        <div class="usage" id="screenUsage"></div>
+      </section>
+
+      <!-- Sequence -->
+      <section id="viewSequence" class="view" hidden>
+        <div class="view-head">
+          <div>
+            <div class="eyebrow">Secuencia</div>
+            <h1 id="seqTitle"></h1>
+          </div>
+          <div class="head-actions">
+            <button type="button" id="btnSeqRename">Renombrar</button>
+            <button type="button" id="btnSeqDuplicate">Duplicar</button>
+            <button type="button" id="btnSeqDelete" class="danger">Eliminar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="form-row">
+            <label>Posición de memoria
+              <input type="number" id="seqPosition" min="0" max="2000" step="1">
+            </label>
+            <label class="check">
+              <input type="checkbox" id="seqAd"> Secuencia de publicidad
+            </label>
+            <span class="muted" id="seqPosError"></span>
+          </div>
+        </div>
+
+        <div class="card preview-card">
+          <div class="card-head">
+            <h2>Vista previa</h2>
+            <div class="head-actions">
+              <button type="button" id="btnPlay" class="primary">▶ Reproducir</button>
+              <button type="button" id="btnStop">■ Detener</button>
+            </div>
+          </div>
+          <div class="sign-frame"><canvas id="previewCanvas"></canvas></div>
+          <div class="muted small" id="previewInfo"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Pantallas de la secuencia</h2>
+            <button type="button" id="btnAddItem" class="small">+ Agregar pantalla</button>
+          </div>
+          <table class="items">
+            <thead>
+              <tr>
+                <th>#</th><th>Pantalla</th><th title="Segundos. 0 = queda fija">Tiempo (s)</th>
+                <th>Rotación</th><th title="Columna desde la cual rota (lo de la izquierda queda fijo)">Columna</th>
+                <th title="0 = no rota, 1 = lenta … 7 = rápida">Velocidad</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+          <p class="muted small">Tiempo: hasta 1 s se guarda en décimas; de 1 a 99 s en segundos enteros; más de 100 s en decenas. 0 = la pantalla queda fija.</p>
+        </div>
+      </section>
+
+      <!-- Bus / sign -->
+      <section id="viewBus" class="view" hidden>
+        <div class="view-head">
+          <div>
+            <div class="eyebrow">Cartel</div>
+            <h1 id="busTitle"></h1>
+          </div>
+        </div>
+        <div class="card">
+          <div class="form-grid">
+            <label>Nombre del proyecto <input type="text" id="busName" readonly></label>
+            <label>Tamaño del cartel <input type="text" id="busSize" readonly></label>
+            <label title="Columnas apagadas entre repeticiones de un gráfico que rota">Espaciado entre gráficos (columnas)
+              <input type="number" id="busSpacing" min="0" max="31" step="1">
+            </label>
+            <label>Tiempo de publicidad (s)
+              <input type="number" id="busAdTime" min="0" max="1560" step="0.1">
+            </label>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Mapa de memoria</h2></div>
+          <table class="items">
+            <thead><tr><th>Posición</th><th>Secuencia</th><th>Pantallas</th><th></th></tr></thead>
+            <tbody id="memBody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Archivo para la tarjeta</h2></div>
+          <p>Genera el archivo <code>.bin</code> con todas las secuencias. Copialo a una tarjeta formateada en FAT/FAT16 (máx. 1 GB).</p>
+          <div class="form-row">
+            <label>Nombre del archivo <input type="text" id="binName"></label>
+            <button type="button" class="primary" id="btnBin2">Generar .bin</button>
+          </div>
+          <div id="binResult" class="muted"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dialog">
+    <form method="dialog" id="dialogForm">
+      <h2 id="dialogTitle"></h2>
+      <div id="dialogBody"></div>
+      <p class="error" id="dialogError"></p>
+      <menu>
+        <button value="cancel" type="button" id="dialogCancel">Cancelar</button>
+        <button value="ok" class="primary" id="dialogOk">Aceptar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/fonts-data.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/binEncoder.js"></script>
+  <script src="js/fonts.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
