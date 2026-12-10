@@ -3,7 +3,7 @@
 A browser replacement for the 2013 Windows program "CartelDbup v7.0" (DBUP Electrónica / Binaryst)
 used to program DBUP bus LED signs through a memory card.
 
-**Use it online:** https://pablomatiasgomez.github.io/cartelera-led-dbup/
+**Use it online:** https://carteleraleddbup.pablomatiasgomez.com.ar/ (also at https://pablomatiasgomez.github.io/cartelera-led-dbup/)
 
 Plain HTML + JS + CSS: **no server, no build step, nothing is uploaded**.
 Open `index.html` directly (double click), or serve the folder from any static host
