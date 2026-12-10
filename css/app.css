@@ -141,6 +141,8 @@ table.items td.acts button { padding: 3px 7px; }
 table.items select { max-width: 230px; }
 table.items input[type=number] { width: 76px; }
 table.items td.time { white-space: nowrap; }
+.wide-hint { min-width: 7.5em; }
+.time-hint.warn { color: var(--danger); cursor: help; }
 .time-hint { display: inline-block; min-width: 4.5em; margin-left: 6px; font-size: 11px; color: var(--accent); }
 /* header help: "?" badge with an instant tooltip */
 .tip, .tip-inline {

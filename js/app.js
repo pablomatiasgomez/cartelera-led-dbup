@@ -399,12 +399,38 @@
     return Math.abs(eff - t) > 1e-6 ? `→ ${eff} s` : '';
   }
 
+  // Hints next to Columna / Velocidad: info (s/col) or a warning for settings that have no effect.
+  function speedHint(it) {
+    if (it.rotation === DbupModel.ROT.NONE) {
+      return it.speed ? { text: '⚠ sin rotación', warn: true, title: 'La velocidad solo se usa si la pantalla rota. Elegí una rotación o poné 0.' } : { text: '' };
+    }
+    if (!it.speed) return { text: '⚠ no se mueve', warn: true, title: 'Tiene rotación pero velocidad 0: la pantalla queda quieta. Poné una velocidad de 1 a 7.' };
+    const ms = DbupPreview.SPEED_MS[it.speed];
+    return { text: ms ? `${ms / 1000} s/col` : '', title: 'Segundos que tarda en avanzar una columna' };
+  }
+
+  function columnHint(it) {
+    return it.rotation === DbupModel.ROT.NONE && it.column > 1
+      ? { text: '⚠ sin rotación', warn: true, title: 'La columna solo se usa si la pantalla rota. Elegí una rotación o poné 1.' }
+      : { text: '' };
+  }
+
+  function setHint(el, hint) {
+    el.textContent = hint.text;
+    el.title = hint.title || '';
+    el.classList.toggle('warn', !!hint.warn);
+  }
+
   function renderItems() {
     const seq = view.seq, body = $('#itemsBody');
     body.replaceChildren();
     const allowed = DbupModel.rotationConfig(project.height).allowed;
     seq.items.forEach((it, i) => {
       const hint = h('span', { class: 'time-hint', title: 'Tiempo que realmente usa el cartel (ver ? en Tiempo)' }, timeHint(it.time));
+      const sHint = h('span', { class: 'time-hint wide-hint' });
+      const cHint = h('span', { class: 'time-hint wide-hint' });
+      const refreshHints = () => { setHint(sHint, speedHint(it)); setHint(cHint, columnHint(it)); };
+      refreshHints();
       const update = (fn, rerender = false) => e => {
         fn(e.target); changed(); renderSidebar();
         if (rerender) renderItems();
@@ -419,15 +445,15 @@
           type: 'number', min: 0, max: 1560, step: 0.1, value: it.time,
           oninput: update(el => { const v = parseFloat(el.value); it.time = Number.isFinite(v) ? Math.min(1560, Math.max(0, Math.round(v * 10) / 10)) : 0; hint.textContent = timeHint(it.time); }),
         }), hint),
-        h('td', {}, h('select', { onchange: update(el => { it.rotation = Number(el.value); }) }, rotOptions)),
-        h('td', {}, h('input', {
+        h('td', {}, h('select', { onchange: update(el => { it.rotation = Number(el.value); refreshHints(); }) }, rotOptions)),
+        h('td', { class: 'time' }, h('input', {
           type: 'number', min: 1, max: project.width, step: 1, value: it.column,
-          oninput: update(el => { const v = parseInt(el.value, 10); it.column = Number.isFinite(v) ? Math.min(project.width, Math.max(1, v)) : 1; }),
-        })),
-        h('td', {}, h('input', {
+          oninput: update(el => { const v = parseInt(el.value, 10); it.column = Number.isFinite(v) ? Math.min(project.width, Math.max(1, v)) : 1; refreshHints(); }),
+        }), cHint),
+        h('td', { class: 'time' }, h('input', {
           type: 'number', min: 0, max: 7, step: 1, value: it.speed,
-          oninput: update(el => { const v = parseInt(el.value, 10); it.speed = Number.isFinite(v) ? Math.min(7, Math.max(0, v)) : 0; }),
-        })),
+          oninput: update(el => { const v = parseInt(el.value, 10); it.speed = Number.isFinite(v) ? Math.min(7, Math.max(0, v)) : 0; refreshHints(); }),
+        }), sHint),
         h('td', { class: 'acts' },
           h('button', { type: 'button', title: 'Editar la pantalla', onclick: () => select({ kind: 'screen', screen: screenByName(it.screen) }) }, '✎'),
           h('button', { type: 'button', title: 'Subir', disabled: i === 0, onclick: () => { seq.items.splice(i - 1, 0, seq.items.splice(i, 1)[0]); changed(); renderItems(); } }, '↑'),
