@@ -39,12 +39,11 @@ Open `index.html` directly (double click), or serve the folder from any static h
 - RGB palette projects (only monochrome, which is what this sign uses).
 - Importing `.bus` files from program versions older than 7.0.
 
-## Open questions
-- **Sub-second times such as 0.7 s / 0.9 s.** The original converts the display time with
-  `(int)(time * 10f)` in single precision. Depending on how .NET evaluated that, it may have written
-  6 instead of 7 for 0.7 s. This app assumes 7; `LEGACY_X87_TIME_TRUNCATION` in `js/binEncoder.js`
-  switches to the other behaviour. A `.bin` made by the original program with those times
-  (checked with `test/verify.mjs`) will settle it.
+## Display time precision
+The sign stores the time in tenths of a second only below 1 s. From 1 s to 99.9 s it keeps whole
+seconds (1.5 s plays as 1 s, 12.5 s as 12 s), and from 100 s up it keeps whole tens of seconds. This
+matches the original program; a test `.bin` made by it (0.7, 0.9, 0.3, 1.5, 0, 5 and 12.5 s, all
+rotation types) is byte-identical to what this app writes.
 
 ## Disclaimer
 Independent, unofficial project, not affiliated with DBUP Electrónica or Binaryst.

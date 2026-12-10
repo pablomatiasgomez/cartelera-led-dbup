@@ -26,8 +26,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  // See README (open questions): the original computed (int)(time * 10f). With float32 math 0.7 -> 7;
-  // with x87 extended precision it would be 6. Flip this flag if a real .bin proves otherwise.
+  // The original computed (int)(time * 10f). With float32 math 0.7 -> 7; with x87 extended precision
+  // it would be 6. Checked against a .bin from the original program: it writes 7 and 9, so keep false.
   const LEGACY_X87_TIME_TRUNCATION = false;
 
   const SCREEN_W = 2800;
