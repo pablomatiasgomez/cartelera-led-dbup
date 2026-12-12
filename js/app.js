@@ -393,6 +393,9 @@
     else { sim.stop(); drawPreview(new Uint8Array(project.width * project.height)); $('#previewInfo').textContent = 'Agregá pantallas a la secuencia.'; }
   }
 
+  // "How to load the sign" steps: one template, shown on the welcome screen and next to "Generar .bin".
+  for (const d of document.querySelectorAll('.load-help')) d.append($('#loadHelpTpl').content.cloneNode(true));
+
   // Help tooltips (.tip): open to the left when there is no room on the right.
   const flipTip = e => {
     const t = e.target.closest && e.target.closest('.tip');

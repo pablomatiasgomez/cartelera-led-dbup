@@ -64,16 +64,7 @@
             <p>Hay un proyecto guardado automáticamente en este navegador: <strong id="restoreName"></strong> <span id="restoreWhen" class="muted"></span></p>
             <button type="button" class="primary" id="btnRestore">Continuar con ese proyecto</button>
           </div>
-          <details class="help">
-            <summary>¿Cómo se carga en el cartel?</summary>
-            <ol>
-              <li>Formatear la tarjeta (máx. 1 GB) en FAT / FAT16.</li>
-              <li>Generar el <code>.bin</code> con el botón <em>Generar .bin</em> y copiarlo a la tarjeta.</li>
-              <li>Con el cartel apagado, poner la tarjeta.</li>
-              <li>Encender el cartel: aparece la pantalla verde; con el botón se elige el archivo a cargar.</li>
-              <li>Corre un contador; cuando aparece el primer cartel ya está. Apagar, sacar la tarjeta y volver a prender.</li>
-            </ol>
-          </details>
+          <details class="help load-help"></details>
         </div>
       </section>
 
@@ -237,15 +228,28 @@
         </div>
         <div class="card">
           <div class="card-head"><h2>Archivo para la tarjeta</h2></div>
-          <p>Genera el archivo <code>.bin</code> con todas las secuencias. Copialo a una tarjeta formateada en FAT/FAT16 (máx. 1 GB).</p>
+          <p>Genera el archivo <code>.bin</code> con todas las secuencias, para copiar a la tarjeta del cartel.</p>
           <div class="form-row">
             <label><span class="label-text">Nombre del archivo<span class="tip" tabindex="0" data-tip="Nombre del .bin que se descarga. Por defecto es el nombre del proyecto.">?</span></span> <input type="text" id="binName"></label>
             <button type="button" class="primary" id="btnBin2">Generar .bin</button>
           </div>
           <div id="binResult" class="muted"></div>
+          <details class="help load-help" open></details>
         </div>
       </section>
     </main>
+    <template id="loadHelpTpl">
+      <summary>¿Cómo se carga en el cartel?</summary>
+      <ol>
+        <li><strong>Tarjeta:</strong> SD / MicroSD de hasta 1 GB, formateada en FAT (FAT16). Si ya se usó en el cartel, no hace falta formatearla de nuevo.</li>
+        <li><strong>Archivo:</strong> generar el <code>.bin</code> y copiarlo a la raíz de la tarjeta (no dentro de una carpeta). Usar un nombre corto, sin espacios ni acentos (ej. <code>BASE.BIN</code>). Puede haber varios <code>.bin</code> en la tarjeta.</li>
+        <li>Con el cartel <strong>apagado</strong>, poner la tarjeta.</li>
+        <li><strong>Encender:</strong> aparece la pantalla verde con el nombre del primer <code>.bin</code>. Con el botón se pasa al siguiente; a los pocos segundos carga el que está mostrando.</li>
+        <li>Corre un contador en hexadecimal desde <code>0x000000</code> hasta aprox. <code>0x008000</code> + el tamaño del archivo (un <code>.bin</code> de 3 KB termina en <code>0x008C00</code>). Cuando aparece el primer cartel, ya está.</li>
+        <li>Apagar, sacar la tarjeta y volver a encender.</li>
+      </ol>
+      <p>Importante: el <code>.bin</code> no se puede volver a abrir para editar. Guardá también el proyecto con <em>Guardar proyecto</em> (.zip) para poder modificarlo más adelante.</p>
+    </template>
   </div>
 
   <dialog id="dialog">

@@ -105,6 +105,9 @@ main { flex: 1; overflow: auto; min-width: 0; }
 .restore p { margin: 0 0 8px; }
 .help { color: var(--muted); }
 .help summary { cursor: pointer; }
+.help ol { padding-left: 20px; line-height: 1.5; }
+.help li { margin-bottom: 4px; }
+.card .help { margin-top: 12px; }
 
 /* editor */
 .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }

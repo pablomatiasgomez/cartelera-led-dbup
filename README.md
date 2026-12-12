@@ -22,6 +22,22 @@ Open `index.html` directly (double click), or serve the folder from any static h
   `Name/Temp/`, plus the `.bin`), so it can still be opened by the Windows program.
 - Work is autosaved in the browser (localStorage); the welcome screen offers to continue.
 
+## Loading the sign
+Tested on a DBUP Serie 16, model 16105 (105 × 16 LEDs). The same steps are shown in the app
+(welcome screen and the *Cartel* page).
+
+1. **Card:** SD / MicroSD up to 1 GB, formatted FAT (FAT16). A card that already worked in the sign can be reused as is.
+2. **File:** generate the `.bin` and copy it to the root of the card. Use a short name without spaces or
+   accents (e.g. `BASE.BIN`); several `.bin` files can live on the same card.
+3. With the sign **off**, insert the card.
+4. **Power on:** a green screen shows the name of the first `.bin`. The button moves to the next one; after
+   a few seconds the sign loads the one on screen.
+5. A hex counter runs from `0x000000` to about `0x008000` + the file size, in 128-byte steps
+   (a 3025-byte file ends at `0x008C00`). When the first screen appears, it is done.
+6. Power off, remove the card, power on again.
+
+The `.bin` cannot be opened again for editing: keep the project too (*Guardar proyecto*, a `.zip`).
+
 ## Files
 | File | Purpose |
 |---|---|
