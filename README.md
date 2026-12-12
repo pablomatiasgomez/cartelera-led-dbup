@@ -30,7 +30,7 @@ Tested on a DBUP Serie 16, model 16105 (105 × 16 LEDs). The same steps are show
 2. **File:** generate the `.bin` and copy it to the root of the card. Use a short name without spaces or
    accents (e.g. `BASE.BIN`); several `.bin` files can live on the same card.
 3. With the sign **off**, insert the card.
-4. **Power on:** a green screen shows the name of the first `.bin`. The button moves to the next one; after
+4. **Power on:** the sign shows the name of the first `.bin`. The button moves to the next one; after
    a few seconds the sign loads the one on screen.
 5. A hex counter runs from `0x000000` to about `0x008000` + the file size, in 128-byte steps
    (a 3025-byte file ends at `0x008C00`). When the first screen appears, it is done.
